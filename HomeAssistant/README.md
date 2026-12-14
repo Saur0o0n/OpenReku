@@ -1,4 +1,4 @@
-# OpenReku — karta Home Assistant
+# OpenReku — panel Home Assistant
 
 Karta `picture-elements` do sterowania rekuperatorem oraz wykresy temperatur, wilgotności, sprawności temperaturowej i odzysku wilgoci.
 
@@ -17,9 +17,12 @@ Karta `picture-elements` do sterowania rekuperatorem oraz wykresy temperatur, wi
 
 ## Przykład
 
-![Karta rekuperatora w Home Assistant](przyklad-karty.png)
+| Sterowanie | Wykresy |
+| --- | --- |
+| ![Sterowanie rekuperatorem](karta-rekuperatora.png) | ![Sprawność i wilgotność z przełączanymi zakładkami](wykresy-zakladki.png) |
 
-`karta_rekuperator.yaml` zawiera kartę z ilustracją po lewej stronie. Wykresy dodaje się jako osobne karty panelu; aktualne pliki mają przełączane zakładki.
+- **Temperatury / Sprawność** — pierwsza zakładka pokazuje temperatury w czterech punktach z ostatnich 12 godzin. Druga zestawia sprawność temperaturową i odzysk wilgoci z temperaturą czerpni z ostatnich 24 godzin.
+- **Wilgotność (%) / Wilgotność (g/kg)** — przełączanie między wilgotnością względną a zawartością pary wodnej w kilogramie suchego powietrza. Oba wykresy obejmują ostatnie 12 godzin.
 
 ## Instalacja
 
