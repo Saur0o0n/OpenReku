@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "0f80f9ba-78f0-40c7-9fef-40008fa6ca45") (paper "A3")
-(title_block (title "OpenReku - sterowanie 230 V") (date "2026-10-01") (rev "1.1")) (lib_symbols (symbol "Relay:FINDER-32.21-x000"
+(title_block (title "OpenReku - sterowanie 230 V") (date "2026-11-20") (rev "1.3")) (lib_symbols (symbol "Relay:FINDER-32.21-x000"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2168,6 +2168,171 @@
 			)
 		)
 		(embedded_fonts no)
+	)(symbol "Jumper:Jumper_2_Open"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "JP"
+			(at 0 2.794 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Jumper_2_Open"
+			(at 0 -2.286 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper, 2-pole, open"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Jumper SPST"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_0"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_0_1"
+			(arc
+				(start -1.524 1.27)
+				(mid 0 1.778)
+				(end 1.524 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Jumper_2_Open_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "B"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
 	))
 (rectangle (start 15 15) (end 200 90) (stroke (width .254) (type dash)) (fill (type none)) (uuid "f93fc1ef-5005-4e6f-9e46-1b5a08aea739"))
 (text "10  ZASILANIE REKUPERATORA — GPIO16" (at 19 19 0) (effects (font (size 1.6 1.6) (bold yes)) (justify left top)) (uuid "af8fb761-ff03-4a2b-9935-acf0568fa9d7"))
@@ -2368,7 +2533,7 @@
 (label "MAINS_L_REKU" (at 353.06 68.5800 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "ee5d9207-d208-4d9f-ab80-a04043bbaa96"))
 (wire (pts (xy 353.06 71.1200) (xy 373.38 71.1200)) (stroke (width 0) (type default)) (uuid "84df267f-535f-4f55-9306-7a425b81fb87"))
 (label "MAINS_N" (at 353.06 71.1200 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "41f7e5c6-2db9-4462-8eec-e5da37978274"))
-(rectangle (start 15.24 254) (end 294.64 280.67) (stroke (width .254) (type dash)) (fill (type none)) (uuid "72f537f0-68fb-4a45-a8b2-cf239f14c169"))
+(rectangle (start 15.24 254) (end 294.64 285.75) (stroke (width .254) (type dash)) (fill (type none)) (uuid "72f537f0-68fb-4a45-a8b2-cf239f14c169"))
 (text "16  ZASILACZ 230 V → 5 V / 2 A" (at 19.05 256.54 0) (effects (font (size 1.4 1.4)) (justify left top)) (uuid "172e3a6e-e6ea-4eef-bdba-5813654e17dc"))
 (symbol (lib_id "Converter_ACDC:IRM-10-5") (at 116.84 269.24 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "5be6bf91-9b7c-464e-9919-e4297d36e038") (property "Reference" "U6" (at 116.84 262.24 0)  (effects (font (size 1 1))))(property "Value" "IRM-10-5" (at 116.84 276.24 0)  (effects (font (size 1 1))))(property "Footprint" "Converter_ACDC:Converter_ACDC_MeanWell_IRM-10-xx_THT" (at 116.84 269.24 0) (hide yes) (effects (font (size 1 1)))) (instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "U6") (unit 1)))))
 (wire (pts (xy 106.68 266.7) (xy 48.26 266.7)) (stroke (width 0) (type default)) (uuid "72863fd1-824e-4a52-92c5-159968986375"))
@@ -2377,8 +2542,8 @@
 (label "MAINS_N" (at 48.26 271.78 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "d90aefaf-c878-4e26-88e8-2db5db5e4a1b"))
 (symbol (lib_id "power:PWR_FLAG") (at 48.26 266.7 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid "df6f0162-ccc7-4668-ba86-c2cb23c262a3") (property "Reference" "#FLG0101" (at 48.26 259.7 0) (hide yes) (effects (font (size 1 1))))(property "Value" "PWR_FLAG" (at 48.26 273.7 0) (hide yes) (effects (font (size 1 1))))(property "Footprint" "" (at 48.26 266.7 0) (hide yes) (effects (font (size 1 1)))) (instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "#FLG0101") (unit 1)))))
 (symbol (lib_id "power:PWR_FLAG") (at 48.26 271.78 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid "d7a45b15-7b2b-4519-8575-fb3e5dadfb9c") (property "Reference" "#FLG0102" (at 48.26 264.78 0) (hide yes) (effects (font (size 1 1))))(property "Value" "PWR_FLAG" (at 48.26 278.78 0) (hide yes) (effects (font (size 1 1))))(property "Footprint" "" (at 48.26 271.78 0) (hide yes) (effects (font (size 1 1)))) (instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "#FLG0102") (unit 1)))))
-(wire (pts (xy 127 266.7) (xy 149.86 266.7)) (stroke (width 0) (type default)) (uuid "1f0cc3ea-f0b4-4883-9782-c3c7704ea328"))
+
 (global_label "+5V" (shape bidirectional) (at 149.86 266.7 0) (effects (font (size 1 1)) (justify left)) (uuid "fdab3386-b29a-476c-a750-f895216564af"))
 (wire (pts (xy 127 271.78) (xy 149.86 271.78)) (stroke (width 0) (type default)) (uuid "76f5c5e7-2f41-4637-befe-11e48aef790d"))
 (global_label "GND" (shape bidirectional) (at 149.86 271.78 0) (effects (font (size 1 1)) (justify left)) (uuid "5199cbbd-9598-4e04-971e-ffd903f8d6a8"))
-(text "L za F1, przed K1: elektronika zasilana stale.\nN oddzielony od GND; PE poza PCB.\nFiltracja 5 V: C8 / C9; 3,3 V: LM1117.\nIRM-10-5: 45,7 × 25,4 × 21,5 mm." (at 185.42 260.35 0) (effects (font (size 1 1)) (justify left top)) (uuid "69776cc8-0b71-4c41-a7d5-ed78599c06d7")))
+(text "L za F1, przed K1: elektronika zasilana stale.\nN oddzielony od GND; PE poza PCB.\nFiltracja 5 V: C8 / C9; 3,3 V: LM1117.\nIRM-10-5: 45,7 × 25,4 × 21,5 mm." (at 185.42 260.35 0) (effects (font (size 1 1)) (justify left top)) (uuid "69776cc8-0b71-4c41-a7d5-ed78599c06d7"))(symbol (lib_id "Jumper:Jumper_2_Open") (at 138.43 266.7 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "58f5ce0c-c1de-41e4-aae7-b76c64a35156")(property "Reference" "JP1" (at 138.43 260.35 0) (effects (font (size 1 1))))(property "Value" "PSU LINK" (at 138.43 263.2 0) (effects (font (size 1 1))))(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 138.43 266.7 0) (hide yes) (effects (font (size 1 1))))(instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "JP1") (unit 1)))))(symbol (lib_id "Connector_Generic:Conn_01x02") (at 172.72 279.4 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d0955728-e483-4829-92c4-e20ef879c998")(property "Reference" "J18" (at 180.34 276.86 0) (effects (font (size 1 1))))(property "Value" "5V IN/OUT" (at 181.61 279.4 0) (effects (font (size 1 1))))(property "MPN" "KLS2-EDV-5.08-02P-4" (at 172.72 279.4 0) (hide yes) (effects (font (size 1 1))))(property "MatingConnector" "KLS2-EDK-5.08-02P-4S" (at 172.72 279.4 0) (hide yes) (effects (font (size 1 1))))(property "Pinout" "1 +5V; 2 GND" (at 172.72 279.4 0) (hide yes) (effects (font (size 1 1))))(property "Footprint" "Rekuperator:KLS2-EDV-5.08-02P-4_Vertical" (at 172.72 279.4 0) (hide yes) (effects (font (size 1 1))))(instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "J18") (unit 1)))))(wire (pts (xy 127 266.7) (xy 133.35 266.7)) (stroke (width 0) (type default)) (uuid "39bc965d-e14c-4013-8a9a-0b2caed348ed"))(wire (pts (xy 143.51 266.7) (xy 149.86 266.7)) (stroke (width 0) (type default)) (uuid "bf33a14b-5aa7-4bf2-9015-d4a8ee800321"))(label "IRM_5V" (at 127 266.7 0) (effects (font (size .9 .9)) (justify left bottom)) (uuid "00cfffd5-d271-4085-9c80-2d90cbc664d2"))(wire (pts (xy 167.64 279.4) (xy 153.67 279.4)) (stroke (width 0) (type default)) (uuid "cf78dce9-4bab-47b9-8917-9f2212f46ed6"))(global_label "+5V" (shape bidirectional) (at 153.67 279.4 180) (effects (font (size 1 1)) (justify right)) (uuid "35b94d6d-07b5-495f-9f3e-70f3d4a05bee"))(wire (pts (xy 167.64 281.94) (xy 153.67 281.94)) (stroke (width 0) (type default)) (uuid "70d698ad-3f80-46fc-966a-a979e5487111"))(global_label "GND" (shape bidirectional) (at 153.67 281.94 180) (effects (font (size 1 1)) (justify right)) (uuid "288af7fb-fdab-4aff-8f4a-c47aff69ec9d"))(text "JP1 założona: zasilanie z IRM, J18 = wyjście.\nTest LAB: odłącz 230 V, zdejmij JP1, podaj 5 V na J18.\nJ18: 1 = +5 V, 2 = GND. Nie łączyć dwóch źródeł." (at 208.28 274.32 0) (effects (font (size .9 .9)) (justify left top)) (uuid "b1c64b1d-f0c5-45bd-b1d1-6c1f844fdf48"))(symbol (lib_id "power:PWR_FLAG") (at 149.8600 266.7000 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid "949bf784-3f61-4c17-aeb6-6a288bc0c8ac") (property "Reference" "#FLG0199" (at 149.8600 259.7000 0) (hide yes) (effects (font (size 1 1))))(property "Value" "PWR_FLAG" (at 149.8600 273.7000 0) (hide yes) (effects (font (size 1 1))))(property "Footprint" "" (at 149.8600 266.7000 0) (hide yes) (effects (font (size 1 1)))) (instances (project "OpenReku" (path "/b0a294a5-f7bd-49a3-9eb8-06ec96f7e8c5/19021795-d8bb-438e-9745-8825f78a0c9c" (reference "#FLG0199") (unit 1))))))

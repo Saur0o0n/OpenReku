@@ -8,7 +8,7 @@ Obudowa do montażu na płaskiej powierzchni. Z uchwytami ma 248 × 226 × 46 mm
 
 Z katalogu [STL](STL/) wydrukuj podstawę i jedną pokrywę (gładką lub z opisami) w skali 100%, w zapisanej orientacji. Do mocowania płytki potrzeba 4 śrub M3 × 8 mm, a do pokrywy 6 śrub M3 × 30 mm.
 
-Model powstał dla **PCB v1.3**. Zgodność z [PCB v1.1](../PCB/) nie została potwierdzona. Ramka [Proba_M3.stl](STL/Proba_M3.stl) pozwala sprawdzić rozstaw otworów płytki. [Szablon montażowy](Szablon_A4.svg) wydrukuj na A4 w skali 1∶1.
+Model powstał dla [PCB v1.3](../PCB/). Ramka [Proba_M3.stl](STL/Proba_M3.stl) pozwala sprawdzić rozstaw otworów płytki. [Szablon montażowy](Szablon_A4.svg) wydrukuj na A4 w skali 1∶1.
 
 ## Edycja
 

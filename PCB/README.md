@@ -1,10 +1,29 @@
-# OpenReku — PCB 1.1
+# OpenReku — PCB 1.3
 
-Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.1 z 2026-10-01**. Ten katalog zawiera źródła KiCada, lokalne biblioteki, listę elementów i archiwum produkcyjne PCB. Oprogramowanie ESPHome i pozostałe komponenty projektu należą do osobnych katalogów repozytorium.
+Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. Ten katalog zawiera źródła KiCada, lokalne biblioteki, listę elementów i archiwum produkcyjne PCB. Oprogramowanie ESPHome i pozostałe komponenty projektu należą do osobnych katalogów repozytorium.
 
 ## Wizualizacja PCB
 
-![OpenReku PCB 1.1 — widok płytki od góry](OpenReku-PCB.png)
+![OpenReku PCB 1.3 — widok płytki od góry](OpenReku-PCB.png)
+
+## Złącza w wersji 1.3
+
+Względem v1.1 dodano złącze 5 V (J18) i zworkę JP1 łączącą zasilacz U6 z szyną 5 V. Do JP1 potrzebna jest zdejmowana zworka 2,54 mm. Na nadruku przy J4–J11 podano funkcje czujników.
+
+### Czujniki I2C
+
+[Konfiguracja ESPHome](../ESPHome/rekuperator.yaml) odpowiada starszej instalacji z pominiętym CH2. Jeśli podłączasz czujniki zgodnie z nadrukiem v1.3, ustaw w sekcji `tca9548a` wartości `channel` dla poniższych `bus_id`. Zachowaj identyfikatory przy czujnikach.
+
+| Złącze | Czujnik | `bus_id` | `channel` |
+| --- | --- | --- | --- |
+| J4 | Nawiew | `i2c_ch2` | 0 |
+| J5 | Wywiew | `i2c_ch0` | 1 |
+| J6 | Czerpnia | `i2c_ch1` | 2 |
+| J7 | Wyrzutnia | `i2c_ch3` | 3 |
+| J8 | Venturi wlot | `i2c_ch4` | 4 |
+| J9 | Venturi wylot | `i2c_ch5` | 5 |
+
+J10 i J11 (CH6 i CH7) pozostają w rezerwie.
 
 ## Otwieranie projektu
 
@@ -30,8 +49,8 @@ Lokalne biblioteki mają nazwę `Rekuperator`, używaną w odwołaniach schematu
 | [sym-lib-table](sym-lib-table) | Tabela bibliotek symboli projektu: rejestruje lokalną bibliotekę `Rekuperator.kicad_sym`. |
 | [Rekuperator.pretty/](Rekuperator.pretty/) | Lokalna biblioteka footprintów KiCad. Każdy plik `.kicad_mod` opisuje pola lutownicze, obrysy lub grafikę jednego footprintu. Szczegóły poniżej. |
 | [fp-lib-table](fp-lib-table) | Tabela bibliotek footprintów projektu: rejestruje katalog `Rekuperator.pretty`. |
-| [BOM.csv](BOM.csv) | Lista elementów wersji 1.1, wyeksportowana z całej hierarchii schematu. Format CSV UTF-8, separator przecinek. |
-| [OpenReku-v1.1-Gerber.zip](OpenReku-v1.1-Gerber.zip) | Archiwum do wykonania samej PCB: Gerbery obu warstw miedzi, obu soldermasek, górnego nadruku i obrysu, wiercenia PTH/NPTH oraz opis zadania `.gbrjob`. Nie zawiera plików automatycznego montażu. |
+| [BOM.csv](BOM.csv) | Lista elementów wersji 1.3, wyeksportowana z całej hierarchii schematu. Format CSV UTF-8, separator przecinek. |
+| [OpenReku-v1.3-Gerber.zip](OpenReku-v1.3-Gerber.zip) | Archiwum do wykonania samej PCB: Gerbery obu warstw miedzi, obu soldermasek, górnego nadruku i obrysu, wiercenia PTH/NPTH oraz opis zadania `.gbrjob`. Nie zawiera plików automatycznego montażu. |
 
 ### Lokalna biblioteka footprintów
 
@@ -40,6 +59,7 @@ Poniższe pliki znajdują się w `Rekuperator.pretty/`:
 | Plik `.kicad_mod` | Przeznaczenie |
 | --- | --- |
 | `ESP32-WROOM-32U_0.3mm_ThermalDrills.kicad_mod` | Footprint modułu ESP32-WROOM-32U z otworami termicznymi 0,3 mm. |
+| `KLS2-EDV-5.08-02P-4_Vertical.kicad_mod` | Dwupinowe złącze J18 (5 V), raster 5,08 mm. |
 | `KLS2-EDV-5.08-04P-4_Vertical.kicad_mod` | Czteropinowe złącze interfejsu wentylatora, raster 5,08 mm. |
 | `Omron_G3MB-202P_SIP4.kicad_mod` | Footprint przekaźnika SSR Omron G3MB-202P. |
 | `PhoenixContact_MC_1,5_4-G-3.5_1x04_P3.50mm_Horizontal_Edge.kicad_mod` | Kątowe, czteropinowe złącze I²C, raster 3,50 mm, z obrysem dopasowanym do montażu przy krawędzi. |
@@ -49,7 +69,7 @@ Poniższe pliki znajdują się w `Rekuperator.pretty/`:
 
 ## BOM — lista elementów
 
-`BOM.csv` zawiera **47 grup i 93 elementy**. Grupowanie uwzględnia wartość, footprint, numer części oraz pozostałe eksportowane właściwości, dzięki czemu elementy z odmiennymi uwagami montażowymi pozostają osobnymi pozycjami.
+`BOM.csv` zawiera **49 grup i 95 elementów**. Grupowanie uwzględnia wartość, footprint, numer części oraz pozostałe eksportowane właściwości, dzięki czemu elementy z odmiennymi uwagami montażowymi pozostają osobnymi pozycjami.
 
 | Kolumna | Znaczenie |
 | --- | --- |
@@ -79,20 +99,9 @@ kicad-cli sch export bom \
   OpenReku.kicad_sch
 ```
 
-## Rewizja 1.1 względem 1.0
-
-- Obrys PCB zmniejszono z 210 × 180 mm do **170 × 150 mm**.
-- Rezystory R1–R41 i kondensatory ceramiczne C1/C3/C4/C5/C6/C7/C8 mają obudowy **1206**. C2 pozostaje tantalowy, a C9 przewlekany.
-- Złącza I²C J4–J11 przesunięto o 2 mm w stronę krawędzi, zachowując raster 3,50 mm.
-- Złącza 230 V J12–J17 zmieniono z rastra 7,62 mm na **5,08 mm**.
-- Przeniesiono C5 i zarezerwowano miejsce dla dłuższego modułu ESP-32S 18 × 25,5 mm. Projekt elektryczny nadal wskazuje ESP32-WROOM-32U; zgodność innego modułu wymaga sprawdzenia jego padów i sposobu podłączenia anteny.
-- Zmieniono rozmieszczenie i routing oraz dodano logo OR + OpenReku na górnym nadruku.
-
-Źródła i Gerbery wersji **1.0** są dostępne w historii Git, w commicie `764cad7`. Bieżący katalog zawiera rewizję **1.1**.
-
 ## Produkcja PCB
 
-Pliki do wykonania płytki znajdują się w [OpenReku-v1.1-Gerber.zip](OpenReku-v1.1-Gerber.zip). Parametry zamówienia:
+Pliki do wykonania płytki znajdują się w [OpenReku-v1.3-Gerber.zip](OpenReku-v1.3-Gerber.zip). Parametry zamówienia:
 
 - wymiary: **170 × 150 mm**;
 - **2 warstwy**, laminat **FR-4 1,6 mm**;

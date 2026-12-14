@@ -25,7 +25,7 @@ Nazwy wpisów w `secrets.yaml`:
 - `rekuperator_api_encryption_key` — klucz szyfrowania API ESPHome/Home Assistant;
 - `rekuperator_fallback_ap_password` — hasło awaryjnego punktu dostępowego urządzenia.
 
-Parametry w `substitutions`, przypisania GPIO, kanały I²C i kalibracje odpowiadają instalacji autora; przed użyciem z własnym urządzeniem należy je porównać z jego połączeniami. Konfiguracja pomija kanał 2 multipleksera ze względu na uszkodzony styk w tej instalacji.
+Parametry w `substitutions`, przypisania GPIO, kanały I²C i kalibracje odpowiadają instalacji autora; przed użyciem z własnym urządzeniem należy je porównać z jego połączeniami. Dla czujników podłączonych zgodnie z nadrukiem [PCB v1.3](../PCB/README.md#czujniki-i2c) zmień przypisania kanałów według tabeli. Konfiguracja pomija kanał 2 multipleksera ze względu na uszkodzony styk w tej instalacji.
 
 ## Punkty pomiarowe
 

@@ -28,6 +28,8 @@
 "J15","1","MIX 230V","Rekuperator:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal_Edge","1757255","MSTB 2,5/3-ST-5,08","1 MAINS_N; 2 MAINS_MIX_OPEN; 3 MAINS_MIX_CLOSE","","",""
 "J16","1","REKU FAN 2","Rekuperator:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal_Edge","1757242","MSTB 2,5/2-ST-5,08","1 MAINS_L_REKU; 2 MAINS_N","","",""
 "J17","1","REKU ZAPAS","Rekuperator:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal_Edge","1757242","MSTB 2,5/2-ST-5,08","1 MAINS_L_REKU; 2 MAINS_N","","",""
+"J18","1","5V IN/OUT","Rekuperator:KLS2-EDV-5.08-02P-4_Vertical","KLS2-EDV-5.08-02P-4","KLS2-EDK-5.08-02P-4S","1 +5V; 2 GND","","",""
+"JP1","1","PSU LINK","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","","","","","",""
 "K1","1","Finder 32.21 / 5V","Relay_THT:Relay_SPDT_Finder_32.21-x000","32.21.7.005.4000","","","6 A AC1; verify recuperator inrush and load category before production","",""
 "K2,K3,K4,K5","4","G3MB-202P DC5","Rekuperator:Omron_G3MB-202P_SIP4","G3MB-202P DC5","","","Legacy tested prototype circuit; load current below 100mA is outside manufacturer specification","","https://components101.com/sites/default/files/component_datasheet/G3MB-202P-Datasheet.pdf"
 "Q1,Q2,Q3,Q4,Q5,Q6,Q7","7","2N3904","Package_TO_SOT_THT:TO-92_Inline","","","","","",""
