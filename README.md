@@ -41,6 +41,7 @@ Zamieszczony YAML odpowiada pełnemu zestawowi w instalacji autora. Warianty upr
 | Katalog | Zawartość |
 | --- | --- |
 | [PCB/](PCB/) | Projekt płytki w wersji 1.1: schematy i PCB KiCad, lokalne biblioteki, lista elementów BOM, Gerbery do produkcji. |
+| [Obudowa/](Obudowa/) | Obudowa do PCB v1.3 z pokrywą gładką lub z opisami. Pliki STL do druku i edytowalne modele CAD. |
 | [ESPHome/](ESPHome/) | Konfiguracja `rekuperator.yaml` z obsługą urządzenia i integracją z Home Assistant oraz wzór `secrets.yaml.example` do uzupełnienia własnymi danymi dostępowymi. |
 | [HomeAssistant/](HomeAssistant/) | Karta sterowania i wykresy Home Assistant, sensory sprawności, automatyzacje testu filtrów i korekty bilansu oraz podkład graficzny karty. |
 | [Venturi/](Venturi/) | Model zwężki Venturiego do pomiaru przepływu powietrza: projekt FreeCAD i eksporty STEP obu części. |

@@ -1,0 +1,18 @@
+<svg width="210mm" height="297mm" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">
+<g font-family="DejaVu Sans,sans-serif" fill="#162936">
+<text x="12" y="16" font-size="5" font-weight="bold">OpenReku  v1.3   /   Montaż podstawy</text>
+<text x="12" y="24" font-size="3.5">A4 · druk 100% bez dopasowania · 4 otwory w uchwytach Ø5 mm</text>
+<text x="105" y="34" text-anchor="middle" font-size="3.5">▲ GÓRA   /   J2, J3, J18</text>
+<path d="M17 44 H193 V252 H17 Z" fill="none" stroke="#647883" stroke-width=".2" stroke-dasharray="3,2"/>
+<path d="M8 53 H202 M8 243 H202" fill="none" stroke="#647883" stroke-width=".3"/>
+<g text-anchor="middle" font-size="4">
+<text x="105" y="48">176 mm</text>
+<text transform="translate(24,148) rotate(-90)">208 mm</text>
+<text x="105" y="140" font-weight="bold">Rozstaw osi 176 × 208 mm</text>
+<text x="105" y="150">Korpus wystaje 36 mm poza skrajne osie z obu stron.</text>
+<text x="105" y="159">Zostaw dodatkowe miejsce na przewody.</text>
+<text x="105" y="168">Sprawdź rozstaw na wydruku i gotowej podstawie.</text>
+<text x="105" y="177">Dobierz wiertło i mocowanie do podłoża.</text>
+</g>
+<path d="M55 269 V275 M55 272 H155 M155 269 V275" fill="none" stroke="#000" stroke-width=".25"/>
+<text x="105" y="282" font-size="3.8" text-anchor="middle">Odcinek kontrolny 100 mm</text><g transform="translate(17 44)" stroke="black" stroke-width=".25" fill="none"><circle r="2.5"/><path d="M-5 0 H5 M0 -5 V5"/></g><g transform="translate(17 252)" stroke="black" stroke-width=".25" fill="none"><circle r="2.5"/><path d="M-5 0 H5 M0 -5 V5"/></g><g transform="translate(193 44)" stroke="black" stroke-width=".25" fill="none"><circle r="2.5"/><path d="M-5 0 H5 M0 -5 V5"/></g><g transform="translate(193 252)" stroke="black" stroke-width=".25" fill="none"><circle r="2.5"/><path d="M-5 0 H5 M0 -5 V5"/></g></g></svg>
