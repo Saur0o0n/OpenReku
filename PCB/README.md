@@ -8,7 +8,10 @@ Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. 
 
 ## Lutowanie
 
-[Pobierz interaktywną mapę lutowania](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html) i otwórz plik w przeglądarce. Mapa pokazuje rozmieszczenie kondensatorów, rezystorów i układów SMD. Zaznaczenia wlutowanych elementów zapisują się lokalnie w przeglądarce.
+- [Kondensatory, rezystory i układy SMD](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html) — mapa zawiera też napięcia znamionowe kondensatorów.
+- [Elementy przewlekane (THT)](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie-THT.html) — drobne elementy, złącza, przekaźniki i zasilacz.
+
+Pobierz plik HTML i otwórz go w przeglądarce. Każda mapa zapisuje postęp osobno. Kondensator C9 występuje na obu mapach.
 
 ## Złącza w wersji 1.3
 
