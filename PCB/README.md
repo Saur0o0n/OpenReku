@@ -6,6 +6,10 @@ Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. 
 
 ![OpenReku PCB 1.3 — widok płytki od góry](OpenReku-PCB.png)
 
+## Lutowanie
+
+[Pobierz interaktywną mapę lutowania](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html) i otwórz plik w przeglądarce. Mapa pokazuje rozmieszczenie kondensatorów, rezystorów i układów SMD. Zaznaczenia wlutowanych elementów zapisują się lokalnie w przeglądarce.
+
 ## Złącza w wersji 1.3
 
 Względem v1.1 dodano złącze 5 V (J18) i zworkę JP1 łączącą zasilacz U6 z szyną 5 V. Do JP1 potrzebna jest zdejmowana zworka 2,54 mm. Na nadruku przy J4–J11 podano funkcje czujników.
