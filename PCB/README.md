@@ -8,10 +8,12 @@ Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. 
 
 ## Lutowanie
 
-- [Kondensatory, rezystory i układy SMD](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html)) — mapa zawiera też napięcia znamionowe kondensatorów.
-- [Elementy przewlekane (THT)](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie-THT.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie-THT.html)) — drobne elementy, złącza, przekaźniki i zasilacz.
+Interaktywne mapy pokazują rozmieszczenie elementów na płytce, ich oznaczenia i wymagane wartości. Możesz zaznaczać wlutowane elementy i śledzić postęp montażu. Przeglądarka zapamiętuje postęp osobno dla każdej mapy.
 
-Każda mapa zapisuje postęp osobno. Kondensator C9 występuje na obu mapach.
+- [Montaż powierzchniowy (SMD)](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html)) — kondensatory, rezystory i układy scalone.
+- [Montaż przewlekany (THT)](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie-THT.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie-THT.html)) — drobne elementy, złącza, przekaźniki i zasilacz.
+
+Obie mapy pokazują również kondensator przewlekany C9.
 
 ## Podłączenie przewodów
 
