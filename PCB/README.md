@@ -8,14 +8,16 @@ Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. 
 
 ## Lutowanie
 
-- [Kondensatory, rezystory i układy SMD](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html) — mapa zawiera też napięcia znamionowe kondensatorów.
-- [Elementy przewlekane (THT)](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie-THT.html) — drobne elementy, złącza, przekaźniki i zasilacz.
+- [Kondensatory, rezystory i układy SMD](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie.html)) — mapa zawiera też napięcia znamionowe kondensatorów.
+- [Elementy przewlekane (THT)](https://saur0o0n.github.io/OpenReku/PCB/Lutowanie-THT.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Lutowanie-THT.html)) — drobne elementy, złącza, przekaźniki i zasilacz.
 
-Pobierz plik HTML i otwórz go w przeglądarce. Każda mapa zapisuje postęp osobno. Kondensator C9 występuje na obu mapach.
+Każda mapa zapisuje postęp osobno. Kondensator C9 występuje na obu mapach.
 
 ## Podłączenie przewodów
 
-Pobierz [interaktywną mapę podłączeń](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Przewody.html) i otwórz ją w przeglądarce. Kliknij złącze na rysunku płytki, żeby zobaczyć numery pinów, funkcje żył i miejsca podłączenia. Sprawdzone żyły możesz odhaczać. Przeglądarka zapamięta postęp.
+[Interaktywna mapa podłączeń](https://saur0o0n.github.io/OpenReku/PCB/Przewody.html) ([pobierz HTML](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Przewody.html))
+
+Kliknij złącze na rysunku płytki, żeby zobaczyć numery pinów, funkcje żył i miejsca podłączenia. Sprawdzone żyły możesz odhaczać. Przeglądarka zapamięta postęp.
 
 Kolory żył odpowiadają wiązkom użytym w projekcie lub są przykładowe. W swojej instalacji sprawdź oznaczenia w dokumentacji urządzeń.
 
