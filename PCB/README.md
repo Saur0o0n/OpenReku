@@ -13,6 +13,12 @@ Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. 
 
 Pobierz plik HTML i otwórz go w przeglądarce. Każda mapa zapisuje postęp osobno. Kondensator C9 występuje na obu mapach.
 
+## Podłączenie przewodów
+
+Pobierz [interaktywną mapę podłączeń](https://raw.githubusercontent.com/Saur0o0n/OpenReku/main/PCB/Przewody.html) i otwórz ją w przeglądarce. Kliknij złącze na rysunku płytki, żeby zobaczyć numery pinów, funkcje żył i miejsca podłączenia. Sprawdzone żyły możesz odhaczać. Przeglądarka zapamięta postęp.
+
+Kolory żył odpowiadają wiązkom użytym w projekcie lub są przykładowe. W swojej instalacji sprawdź oznaczenia w dokumentacji urządzeń.
+
 ## Złącza w wersji 1.3
 
 Względem v1.1 dodano złącze 5 V (J18) i zworkę JP1 łączącą zasilacz U6 z szyną 5 V. Do JP1 potrzebna jest zdejmowana zworka 2,54 mm. Na nadruku przy J4–J11 podano funkcje czujników.
