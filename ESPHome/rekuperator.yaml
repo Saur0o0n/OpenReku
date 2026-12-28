@@ -2,6 +2,7 @@
 # Required Notice: Copyright 2026 Sauron — OpenReku (https://github.com/Saur0o0n/OpenReku)
 # License: https://polyformproject.org/licenses/noncommercial/1.0.0
 
+# OpenReku v1.3, mapowanie złączy zgodne z nadrukiem na PCB.
 substitutions:
   devicename: rekuperator
   friendly_name: Rekuperator
@@ -29,11 +30,11 @@ esphome:
           id(filter_test_wylot_flow_per_pwm).publish_state(id(filter_test_saved_results)[1]);
           id(filter_test_wlot_rpm_per_pwm).publish_state(id(filter_test_saved_results)[2]);
           id(filter_test_wylot_rpm_per_pwm).publish_state(id(filter_test_saved_results)[3]);
-      - delay: 500ms
-      - fan.turn_off: internal_fan1_pwm
-      - fan.turn_off: internal_fan2_pwm
+      - script.execute: restore_settings
   on_shutdown:
     then:
+      - script.execute: save_settings
+      - lambda: 'id(settings_ready) = false;'
       - fan.turn_off: internal_fan1_pwm
       - fan.turn_off: internal_fan2_pwm
       - switch.turn_off: internal_recuperator_main_relay
@@ -57,6 +58,7 @@ api:
 
 ota:
   - platform: esphome
+    encryption:  # Klucz API rekuperatora
 
 wifi:
   ssid: !secret wifi_ssid
@@ -65,10 +67,11 @@ wifi:
     ssid: Rekuperator Fallback Hotspot
     password: !secret rekuperator_fallback_ap_password
 
-captive_portal:
-
 web_server:
   port: 80
+  version: 3
+  local: true
+  ota: false
 
 i2c:
   id: i2c_main
@@ -82,33 +85,38 @@ tca9548a:
     address: 0x70
     i2c_id: i2c_main
     channels:
-      # CH0 -> SHT40 "Czerpnia"
-      - bus_id: i2c_ch0
-        channel: 0
-
-      # CH1 -> SHT40 "Wyrzutnia"
-      - bus_id: i2c_ch1
-        channel: 1
-
-      # Kanał 2 ma uszkodzony styk
-
-      # CH3 -> SHT40 "Nawiew"
+      # J4 / CH0: Nawiew, SHT4x
       - bus_id: i2c_ch2
-        channel: 3
-
-      # CH4 -> SHT40 "Wywiew"
+        channel: 0
+      # J5 / CH1: Wywiew, SHT4x
+      - bus_id: i2c_ch0
+        channel: 1
+      # J6 / CH2: Czerpnia, SHT4x
+      - bus_id: i2c_ch1
+        channel: 2
+      # J7 / CH3: Wyrzutnia, SHT4x
       - bus_id: i2c_ch3
-        channel: 4
-
-      # CH5 -> SDP810-125Pa Venturi "Wlot"
+        channel: 3
+      # J8 / CH4: Venturi wlot, SDP810
       - bus_id: i2c_ch4
-        channel: 5
-
-      # CH6 -> SDP810-125Pa Venturi "Wylot"
+        channel: 4
+      # J9 / CH5: Venturi wylot, SDP810
       - bus_id: i2c_ch5
-        channel: 6
+        channel: 5
+      # J10 / CH6 i J11 / CH7 pozostają wolne.
 
 globals:
+  # One versioned record: version, power, sync, bypass mode, open,
+  # inlet on, inlet PWM, manual exhaust on, manual exhaust PWM.
+  - id: operating_settings
+    type: uint8_t[9]
+    restore_value: true
+
+  - id: settings_ready
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+
   # Bypass deadband in degrees C and uninterrupted condition time in seconds.
   - id: bypass_temperature_threshold
     type: float
@@ -654,7 +662,7 @@ fan:
     name: "internal_Wylot PWM"
     internal: true
     speed_count: 100
-    restore_mode: ALWAYS_OFF
+    restore_mode: NO_RESTORE
     # Report changes from the hardware and automatic regulation to the public fan.
     on_state:
       - lambda: |-
@@ -669,7 +677,7 @@ fan:
     name: "internal_Wlot PWM"
     internal: true
     speed_count: 100
-    restore_mode: ALWAYS_OFF
+    restore_mode: NO_RESTORE
     # Report changes from the hardware and automatic regulation to the public fan.
     on_state:
       - lambda: |-
@@ -723,7 +731,7 @@ fan:
           // Reject the command and report the unchanged internal state.
           // In either synchronization mode, only internal control owns exhaust.
           const auto sync_mode = id(internal_fan_sync_mode).current_option();
-          if (id(internal_service_mode) ||
+          if (!id(settings_ready) || id(internal_service_mode) ||
               !id(internal_recuperator_power).state ||
               sync_mode == "Moc PWM" ||
               sync_mode == "Przepływ powietrza") {
@@ -752,7 +760,7 @@ fan:
 
           // Template fan has already accepted the requested state locally.
           // Reject the command and report the unchanged internal state.
-          if (id(internal_service_mode) || !id(internal_recuperator_power).state) {
+          if (!id(settings_ready) || id(internal_service_mode) || !id(internal_recuperator_power).state) {
             id(fan2_pwm).state = id(internal_fan2_pwm).state;
             id(fan2_pwm).speed = id(internal_fan2_pwm).speed;
             id(fan2_pwm).publish_state();
@@ -806,8 +814,13 @@ switch:
     restore_mode: ALWAYS_OFF
     turn_on_action:
       - switch.turn_on: internal_recuperator_main_relay
-      - delay: 1s
-      - valve.close: internal_bypass
+      - if:
+          condition:
+            lambda: 'return id(settings_ready);'
+          then:
+            - delay: 1s
+            - valve.close: internal_bypass
+            - script.execute: save_settings
     turn_off_action:
       - lambda: 'id(bypass_pending_target) = -1;'
       - fan.turn_off: internal_fan1_pwm
@@ -828,15 +841,22 @@ switch:
     turn_on_action:
       - if:
           condition:
-            lambda: 'return !id(internal_service_mode);'
+            lambda: 'return id(settings_ready) && !id(internal_service_mode);'
           then:
-            - switch.turn_on: internal_recuperator_power
+            - if:
+                condition:
+                  switch.is_off: internal_recuperator_power
+                then:
+                  - switch.turn_on: internal_recuperator_power
+                  - script.execute: save_settings
     turn_off_action:
       - if:
           condition:
-            lambda: 'return !id(internal_service_mode);'
+            lambda: 'return id(settings_ready) && !id(internal_service_mode);'
           then:
+            - script.stop: restore_settings
             - switch.turn_off: internal_recuperator_power
+            - script.execute: save_settings
 
 number:
   - platform: template
@@ -870,7 +890,7 @@ number:
     set_action:
       - if:
           condition:
-            lambda: 'return id(internal_recuperator_power).state && !id(internal_service_mode);'
+            lambda: 'return id(settings_ready) && id(internal_recuperator_power).state && !id(internal_service_mode);'
           then:
             - number.set:
                 id: internal_airflow_balance_offset
@@ -893,7 +913,7 @@ select:
     set_action:
       - if:
           condition:
-            lambda: 'return id(internal_recuperator_power).state && !id(internal_service_mode);'
+            lambda: 'return id(settings_ready) && id(internal_recuperator_power).state && !id(internal_service_mode);'
           then:
             - lambda: |-
                 if (id(bypass_control_mode).current_option() != x) {
@@ -956,20 +976,100 @@ select:
     set_action:
       - if:
           condition:
-            lambda: 'return id(internal_recuperator_power).state && !id(internal_service_mode);'
+            lambda: 'return id(settings_ready) && id(internal_recuperator_power).state && !id(internal_service_mode);'
           then:
+            - script.execute: save_settings
             - select.set:
                 id: internal_fan_sync_mode
                 option: !lambda 'return std::string(x.c_str());'
+            - script.execute: save_settings
           else:
             - lambda: 'id(fan_sync_mode).publish_state(id(internal_fan_sync_mode).current_option());'
 
 script:
+  - id: save_settings
+    then:
+      - lambda: |-
+          if (!id(settings_ready) || id(internal_service_mode)) return;
+          auto &saved = id(operating_settings);
+          const auto sync = id(internal_fan_sync_mode).active_index();
+          const auto mode = id(bypass_control_mode).active_index();
+          if (!sync.has_value() || !mode.has_value()) return;
+          const bool manual = *sync == 0;
+          const uint8_t next[9] = {
+            1, uint8_t(id(internal_recuperator_power).state), uint8_t(*sync), uint8_t(*mode),
+            uint8_t(id(internal_bypass).is_fully_open()),
+            uint8_t(id(internal_fan2_pwm).state), uint8_t(id(internal_fan2_pwm).speed),
+            manual ? uint8_t(id(internal_fan1_pwm).state) : saved[7],
+            manual ? uint8_t(id(internal_fan1_pwm).speed) : saved[8]
+          };
+          if (memcmp(saved, next, sizeof(next)) == 0) return;
+          memcpy(saved, next, sizeof(next));
+          operating_settings->update();
+          if (!esphome::global_preferences->sync())
+            ESP_LOGW("settings", "Blad zapisu ustawien do flash");
+
+  - id: restore_settings
+    then:
+      # Allow the initial power-off sequence to finish.
+      - delay: 1500ms
+      - if:
+          condition:
+            lambda: |-
+              const auto &s = id(operating_settings);
+              return s[0] == 1 && s[1] <= 1 && s[2] <= 2 && s[3] <= 2 &&
+                     s[4] <= 1 && s[5] <= 1 && s[6] <= 100 &&
+                     s[7] <= 1 && s[8] <= 100 &&
+                     (!s[5] || s[6] > 0) && (!s[7] || s[8] > 0);
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(operating_settings)[1] != 0;'
+                then:
+                  - switch.turn_on: internal_recuperator_power
+                  - delay: 1s
+                  # Always drive to the saved end stop, even if position matches.
+                  - if:
+                      condition:
+                        lambda: 'return id(operating_settings)[4] != 0;'
+                      then:
+                        - valve.open: internal_bypass
+                      else:
+                        - valve.close: internal_bypass
+                else:
+                  - lambda: |-
+                      id(internal_bypass).position = id(operating_settings)[4];
+                      id(internal_bypass).publish_state(false);
+            - lambda: |-
+                const auto &s = id(operating_settings);
+                id(bypass_control_mode).publish_state(id(bypass_control_mode).option_at(s[3]));
+                const auto apply = [](esphome::fan::Fan *fan, bool on, int speed) {
+                  auto call = fan->make_call();
+                  call.set_state(on);
+                  if (speed > 0) call.set_speed(speed);
+                  call.perform();
+                };
+                apply(id(internal_fan2_pwm), s[1] && s[5], s[6]);
+                // In synchronized modes start both fans at the inlet setting.
+                apply(id(internal_fan1_pwm), s[1] && (s[2] ? s[5] : s[7]),
+                      s[2] ? s[6] : s[8]);
+            - select.set:
+                id: internal_fan_sync_mode
+                option: !lambda 'return std::string(id(internal_fan_sync_mode).option_at(id(operating_settings)[2]));'
+          else:
+            - lambda: |-
+                memset(id(operating_settings), 0, sizeof(id(operating_settings)));
+                ESP_LOGI("settings", "Brak poprawnych ustawien, rekuperator wylaczony");
+      - lambda: 'id(settings_ready) = true;'
+      # Prevent other bypass commands until the full pulse finishes.
+      - script.wait: belimo_open_script
+      - script.wait: belimo_close_script
+
   - id: regulate_bypass
     mode: single
     then:
       - lambda: |-
-          if (!id(internal_recuperator_power).state || id(internal_service_mode)) {
+          if (id(restore_settings).is_running() || !id(internal_recuperator_power).state || id(internal_service_mode)) {
             id(bypass_pending_target) = -1;
             return;
           }
@@ -1020,12 +1120,14 @@ script:
           condition:
             lambda: |-
               return id(internal_recuperator_power).state &&
+                     !id(restore_settings).is_running() &&
                      id(internal_recuperator_main_relay).state &&
                      !id(internal_service_mode) &&
                      id(filter_test_pwm) >= 1 && id(filter_test_pwm) <= 100;
           then:
             - lambda: |-
                 id(bypass_pending_target) = -1;
+                id(save_settings).execute();
                 id(internal_service_mode) = true;
                 id(service_mode).publish_state(true);
 
@@ -1169,6 +1271,7 @@ valve:
     name: "internal_By-pass"
     internal: true
     id: internal_bypass
+    restore_mode: NO_RESTORE
     icon: mdi:valve
     optimistic: true
     has_position: false
@@ -1192,17 +1295,22 @@ valve:
     open_action:
       - if:
           condition:
-            lambda: 'return id(internal_recuperator_power).state && !id(internal_service_mode);'
+            lambda: 'return !id(restore_settings).is_running() && id(settings_ready) && id(internal_recuperator_power).state && !id(internal_service_mode);'
           then:
             - valve.open: internal_bypass
     close_action:
       - if:
           condition:
-            lambda: 'return id(internal_recuperator_power).state && !id(internal_service_mode);'
+            lambda: 'return !id(restore_settings).is_running() && id(settings_ready) && id(internal_recuperator_power).state && !id(internal_service_mode);'
           then:
             - valve.close: internal_bypass
 
 interval:
+  # Coalesce changes; synchronized exhaust corrections never change the record.
+  - interval: 1s
+    then:
+      - script.execute: save_settings
+
   - interval: 5s
     then:
       - script.execute: regulate_bypass
@@ -1213,7 +1321,13 @@ interval:
       - if:
           condition:
             lambda: |-
-              return id(internal_fan_sync_mode).current_option() == "Przepływ powietrza";
+              return id(settings_ready) && id(internal_recuperator_power).state &&
+                     !id(internal_service_mode) &&
+                     std::isfinite(id(wlot_air_density).state) &&
+                     std::isfinite(id(wylot_air_density).state) &&
+                     std::isfinite(id(wlot_venturi_dp).state) &&
+                     std::isfinite(id(wylot_venturi_dp).state) &&
+                     id(internal_fan_sync_mode).current_option() == "Przepływ powietrza";
           then:
             - lambda: |-
                 // Wlot jest wartością zadaną.

@@ -29,7 +29,7 @@ Względem v1.1 dodano złącze 5 V (J18) i zworkę JP1 łączącą zasilacz U6 z
 
 ### Czujniki I2C
 
-[Konfiguracja ESPHome](../ESPHome/rekuperator.yaml) odpowiada starszej instalacji z pominiętym CH2. Jeśli podłączasz czujniki zgodnie z nadrukiem v1.3, ustaw w sekcji `tca9548a` wartości `channel` dla poniższych `bus_id`. Zachowaj identyfikatory przy czujnikach.
+Przypisanie czujników w [konfiguracji ESPHome](../ESPHome/rekuperator.yaml) odpowiada oznaczeniom na płytce v1.3.
 
 | Złącze | Czujnik | `bus_id` | `channel` |
 | --- | --- | --- | --- |
