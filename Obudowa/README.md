@@ -2,6 +2,8 @@
 
 Obudowa z miejscem na Shelly PM Mini Gen3 i tunelami nad diodami RPM. Obie podstawy pasują do każdej pokrywy. Wysokość po złożeniu wynosi 46 mm.
 
+![Obudowa OpenReku v1.3 z uchwytami montażowymi i dwukolorową pokrywą](../.github/images/obudowa-v1.3.jpg)
+
 ## SolidCraft
 
 Wariant wybierzesz w tabeli konfiguracji modelu.
