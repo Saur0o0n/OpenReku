@@ -3,29 +3,29 @@
   <img src=".github/images/openreku-logo-color.svg" alt="OpenReku" width="480">
 </picture>
 
-OpenReku to sterownik rekuperatora oparty na ESP32 i ESPHome. Możesz nim sterować bezpośrednio z przeglądarki w sieci lokalnej lub przez Home Assistant.
+OpenReku to sterownik rekuperatora oparty na mikro kontrolerze ESP32 i oprogramowaniu ESPHome. W założeniu ma w łatwy sposób integrować się z Home Assistant i cała automatyka domu, w sposób całkowicie lokalny. Jednak można rekuperatorem sterować bez HA, lokalnie przez przeglądarkę (wtedy cała logika osadzona jest wyłącznie na sterowniku).
 
 ![OpenReku — sterowanie rekuperatorem w Home Assistant](HomeAssistant/karta-rekuperatora.png)
 
 ## Funkcje sterownika
 
-OpenReku steruje wentylacją nawiewno-wywiewną i udostępnia nastawy oraz pomiary w Home Assistant. Regulacja wentylatorów, automatyka bypassu i procedura testowa działają lokalnie w ESPHome. Oprogramowanie można aktualizować przez Wi-Fi.
+OpenReku steruje wentylacją nawiewno-wywiewną i udostępnia nastawy oraz pomiary w postaci sensorów dla Home Assistant. Regulacja wentylatorów, automatyka bypassu i procedura testowa działają lokalnie w sterowniku - więc sam HA nie jest wymagany do ciągłej pracy.
 
-- **[Lokalny panel sterowania](ESPHome/README.md#lokalny-panel-sterowania)** — pod adresem `http://rekuperator.local/panel` możesz śledzić pomiary na schemacie rekuperatora, sterować wentylatorami i bypassem oraz korygować bilans powietrza bez Home Assistant.
-- **Regulacja dwóch wentylatorów** — niezależne ustawianie wydajności nawiewu i wywiewu albo praca zsynchronizowana. Tryb „Moc PWM” ustawia obu wentylatorom jednakowy procent wysterowania. Tryb „Przepływ powietrza” dostosowuje wywiew do zmierzonego przepływu nawiewu, dzięki czemu uwzględnia różnice oporów obu torów powietrza.
-- **Korekta bilansu nawiew–wywiew** — w trybie synchronizacji przepływu można ustawić żądaną różnicę w m³/h. Dodatnia korekta oznacza przewagę nawiewu; regulator uzyskuje ją przez zmniejszenie wywiewu rekuperatora. Dołączona automatyzacja Home Assistant zmienia korektę podczas pracy wyciągu kuchennego.
+- **Regulacja dwóch wentylatorów** — niezależne ustawianie wydajności nawiewu i wywiewu albo praca zsynchronizowana. Tryb „Moc PWM” ustawia obu wentylatorom jednakowy procent mocy (ten sam sygnał sterujący PWM). Tryb „Przepływ powietrza” dostosowuje wywiew do zmierzonego przepływu nawiewu, dzięki czemu uwzględnia różnice oporów obu torów powietrza - wymagane są pomiary ciśnienia i zwężki Venturiego.
+- **Korekta bilansu nawiew–wywiew** — w trybie synchronizacji przepływu można ustawić żądaną różnicę w m³/h. Dodatnia korekta oznacza przewagę nawiewu; regulator uzyskuje ją przez zmniejszenie wywiewu rekuperatora. Dołączona automatyzacja Home Assistant zmienia korektę podczas pracy np. wyciągu kuchennego by zapewnić dodatni bilans powietrza w domu.
 - **Ręczny lub automatyczny bypass** — tryby „Automatyczne grzanie” i „Automatyczne chłodzenie” porównują temperaturę powietrza z czerpni z temperaturą wywiewaną z domu. Bypass otwiera się, gdy powietrze zewnętrzne sprzyja wybranemu celowi, a zamyka, gdy korzystniejszy jest odzysk ciepła lub chłodu. Histereza i czas potwierdzenia warunku ograniczają częste przełączanie.
-- **Podgląd parametrów pracy** — temperatury i wilgotności w czterech punktach: czerpni, nawiewie, wywiewie i wyrzutni, a także obroty obu wentylatorów i przepływy powietrza, zależnie od wyposażenia. Zawartość wilgoci jest również obliczana w g/kg suchego powietrza. W [panelu Home Assistant](HomeAssistant/README.md#przykład) można przełączać wykres temperatur na sprawność temperaturową i odzysk wilgoci, a wykres wilgotności względnej (%) na zawartość wilgoci (g/kg).
-- **Test do obserwacji zużycia filtrów** — sterownik zamyka bypass, ustawia stałe wysterowanie wentylatorów i po ustabilizowaniu pracy uśrednia przepływ oraz obroty. Wyniki odniesione do nastawy PWM pozwalają porównywać kolejne pomiary; ostatni wynik jest zachowywany po restarcie. Na czas testu blokowane są zmiany nastaw, a po zakończeniu przywracane wcześniejsze ustawienia. Harmonogram zapewnia automatyzacja Home Assistant. Test dostarcza danych do oceny zmian, bez automatycznego alarmu wymiany filtra.
-
+- **Podgląd parametrów pracy** — temperatury i wilgotności w czterech punktach: czerpni, nawiewie, wywiewie i wyrzutni, a także obroty obu wentylatorów i przepływy powietrza (zależnie od wyposażenia). Zawartość wilgoci jest również obliczana w g/kg suchego powietrza. W [panelu Home Assistant](HomeAssistant/README.md#przykład) można przełączać wykres temperatur na sprawność temperaturową i odzysk wilgoci, a wykres wilgotności względnej (%) na zawartość wilgoci (g/kg).
+- **[Lokalny panel sterowania](ESPHome/README.md#lokalny-panel-sterowania)** — pod adresem `http://rekuperator.local/panel` możesz śledzić pomiary na schemacie rekuperatora, sterować wentylatorami i bypassem oraz korygować bilans powietrza bez Home Assistant.
+- **Test do obserwacji zużycia filtrów** — sterownik raz dziennie (w nocy) zamyka bypass, ustawia stałe wysterowanie wentylatorów i po ustabilizowaniu pracy uśrednia przepływ oraz obroty. Wyniki odniesione do nastawy PWM pozwalają porównywać kolejne pomiary; ostatni wynik jest zachowywany po restarcie. W zamierzeniu ma to pozwolić na ocenę zmiany sprawności torów powietrznych - czyli zabrudzenia filtrów i/lub spadku mocy wentylatorów. Na czas testu blokowane są zmiany nastaw, a po zakończeniu przywracane wcześniejsze ustawienia. Harmonogram zapewnia automatyzacja Home Assistant.
+- **Sterowanie nagrzewnica** - dodatkowo wyprowadzenie 2 przekaźników AC i sensora i2c ma umożliwić podłączenie nagrzewnicy wodnej przed rekuperatorem i sterować obiegiem wody w celu utrzymania stałej temperatury. Acz ten zestaw dodatkowych wyprowadzeń można użyć w całkowicie dowolny sposób.
 
 ## Opis
 
-Troche więcej o samym powstaniu projektu i co chciałem osiągnąć można przeczytać we [wpisie na mojej stronie](https://adrian.siemieniak.net/portal/sterownik-rekuperatora-cwk-450-o3zone-paruszewski/).
+Trochę więcej o samym powstaniu projektu i co chciałem osiągnąć można przeczytać we [wpisie na mojej stronie](https://adrian.siemieniak.net/portal/sterownik-rekuperatora-cwk-450-o3zone-paruszewski/).
 
-## Wyposażenie opcjonalne
+## Komponenty rekuperatora
 
-Funkcje można dobrać do wyposażenia rekuperatora:
+W praktyce, by rekuperator mógł działać, są wymagane dwa wentylatory - reszta to tylko opcja. Dla przykładu tą samą płytkę (instalując tylko wymagane komponenty) użyłem do sterowania wentylatorem okapu kuchennego (który mam na strychu) - również opartego na silniku EC. Wentylator ten, ma tak samo sterowanie PWM i zwraca sygnał RPM (tylko z innym stosunkiem sygnału do rzeczywistych obrotów).
 
 | Wariant / komponent | Dostępne funkcje |
 | --- | --- |
