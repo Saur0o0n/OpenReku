@@ -1,6 +1,13 @@
 # OpenReku — PCB 1.3
 
-Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. Ten katalog zawiera źródła KiCada, lokalne biblioteki, listę elementów i archiwum produkcyjne PCB. Oprogramowanie ESPHome i pozostałe komponenty projektu należą do osobnych katalogów repozytorium.
+Projekt płytki sterownika rekuperatora OpenReku, rewizja **1.3 z 2026-11-20**. Ten katalog zawiera źródła KiCada, lokalne biblioteki, listę elementów i archiwum produkcyjne PCB. Oprogramowanie ESPHome i pozostałe komponenty projektu znajduja sie w osobnychch katalogach repozytorium.
+
+## Dziennik zmian
+### 1.2
+Głównie optymalizacje, polegające na ujednoliceniu rozmiaru komponentów SMD (pod 1206), reorganizacja i znaczne zmniejszenie wymiarów płytki (dużo taniej można ją zamówić)
+
+### 1.3
+Względem v1.2 dodano złącze 5 V (J18) - umożliwiajace uruchomienie płytki po stronie niskonapięciowej bez podłączania do 230V. Złącze również później wyprowadza 5V do ewentualnych zewnętrznych peryferiów. Dodana zworka JP1 łączącą zasilacz U6 z szyną 5 V - bez zworki U6 jest odcięte, by nie podawać zew. 5V na jego niskonapięciowa stronę. Do JP1 potrzebna jest zdejmowana zworka 2,54 mm. Na nadruku przy J4–J11 podano funkcje czujników.
 
 ## Wizualizacja PCB
 
@@ -23,9 +30,6 @@ Kliknij złącze na rysunku płytki, żeby zobaczyć numery pinów, funkcje ży�
 
 Kolory żył odpowiadają wiązkom użytym w projekcie lub są przykładowe. W swojej instalacji sprawdź oznaczenia w dokumentacji urządzeń.
 
-## Złącza w wersji 1.3
-
-Względem v1.1 dodano złącze 5 V (J18) i zworkę JP1 łączącą zasilacz U6 z szyną 5 V. Do JP1 potrzebna jest zdejmowana zworka 2,54 mm. Na nadruku przy J4–J11 podano funkcje czujników.
 
 ### Czujniki I2C
 
@@ -42,7 +46,7 @@ Przypisanie czujników w [konfiguracji ESPHome](../ESPHome/rekuperator.yaml) odp
 
 J10 i J11 (CH6 i CH7) pozostają w rezerwie.
 
-## Otwieranie projektu
+## Otwieranie projektu PCB
 
 Otwórz [OpenReku.kicad_pro](OpenReku.kicad_pro) w **KiCad 10**. Potrzebne są standardowe biblioteki symboli, footprintów i — do podglądu 3D — modeli KiCad 10.
 
