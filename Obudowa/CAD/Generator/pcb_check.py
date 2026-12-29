@@ -11,7 +11,7 @@ def closest(a,items):
     return min((gap(a,p),name) for name,p in items)
 screws=[('H'+str(i),circle(x,y,3.5)) for i,(x,y) in enumerate(H,1)]
 screws += [('M3 pokrywa',circle(x,y,5.3)) for x,y in L]
-screws += [('M4 mocowanie',circle(x,y,5)) for x in (0,176) for y in (-33,175)]
+screws += [('M4 mocowanie',circle(x,y,5)) for x in (0,176) for y in (-67,175)]
 supports=[('Listwa',rect(*rail))]+[(f'P{i}',circle(x,y,3.5)) for i,(x,y) in enumerate(posts,1)]
 pads=[];holes=[];vias=[]
 for f in b.GetFootprints():
@@ -64,3 +64,17 @@ if len(sys.argv)>2:
     text(18,197,'Pola THT pokazano jako prostokąty obejmujące całą powierzchnię pola.',2.7)
     svg.append('</g></svg>')
     Path(sys.argv[2]).write_text(''.join(svg))
+
+# Położenie otworów celowniczych i przypisanie kanałów RPM.
+from build import leds
+refs={f.GetReference():f for f in b.GetFootprints()}
+for i,x,y in leds:
+    f=refs[f'D{i}']
+    pins=[k.ToMM(p.GetPosition()) for p in f.Pads()]
+    c=tuple(sum(v)/len(v) for v in zip(*pins))
+    assert math.dist((x,y),c)<.001
+    assert f.GetFPID().GetLibItemName()=='LED_D3.0mm'
+    net=f'/FAN{i}_TACH_RAW'
+    for ref in (f,refs[f'J{i+1}']):
+        assert net in [p.GetNetname() for p in ref.Pads()]
+    print(f'D{i}, J{i+1}, {net}, oś LED {c} mm')

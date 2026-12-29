@@ -5,7 +5,7 @@ from fontTools.pens.basePen import BasePen
 from fontTools.svgLib.path import parse_path
 import xml.etree.ElementTree as ET
 import re
-from build import left,right
+from build import left,right,leds,supply,fans
 V=App.Vector
 tools=[]
 font=TTFont('/usr/share/fonts/truetype/lato/Lato-Black.ttf')
@@ -72,23 +72,35 @@ if __name__=='__main__':
     mesh(base,'Podstawa')
     mesh(lid,'Pokrywa_gladka')
     logo()
+    label("PM MINI GEN3",135.5,-23,3.5,.5)
     label('PCB   V1.3',88,87,3.8,.5)
     bar(42,87,24,1.1)
     bar(110,87,24,1.1)
     for (i,y),t in zip(left,['NAWIEW','WYWIEW','CZERPNIA','WYRZUTNIA','V. WLOT','V. WYLOT','REZ. 1','REZ. 2']):
-        bar(-31,y,4,1.6)
-        label(str(i-4),-24,y,4)
-        label(t,-17,y,3.2)
+        bar(-28.5,y,4,1.6)
+        label(str(i-4),-21.5,y,4)
+        label(t,-14.5,y,3.2)
     for (i,y),t in zip(right,['230 V IN','FAN 1','FAN 2','REZERWA','BELIMO','MIX']):
-        bar(203,y,4,1.6)
-        label('J'+str(i),200,y,3.4,1)
-        label(t,186,y,3.4,1)
-    for x,t in [(39.38,'WYLOT'),(69.38,'WLOT'),(89.54,'5 V')]:
-        bar(x-.8,-17.5,1.6,4)
-        label(t,x,-11,3.2,.5)
-    label('230 V',180,-9,5.6,.5)
+        bar(205.5,y,4,1.6)
+        label('J'+str(i),202.5,y,3.4,1)
+        label(t,188.5,y,3.4,1)
+    # D1 i D2 mają te same oznaczenia co złącza sterowania J2 i J3.
+    fan_labels={1:'FAN1 WYLOT',2:'FAN2 WLOT'}
+    for i,x,y in leds:
+        fan,direction=fan_labels[i].split()
+        label(fan,x,y-13,3.2,.5)
+        label(direction,x,y-8,3.2,.5)
+    for i,y in fans:
+        t=fan_labels[i-1]
+        bar(205.5,y,4,1.6)
+        label(f'J{i}',202.5,y,3.1,1)
+        label(t,192.5,y,3.1,1)
+    for i,y in supply:
+        bar(-28.5,y,4,1.6)
+        label('5 V   J18',-21.5,y,3.4)
+    label('230 V',180,28.5,4.6,.5)
     for pts in [[(155,-15),(162,-3),(148,-3)],[(156,-13),(153,-8.4),(155,-8.4),(154,-5),(157,-9.6),(155,-9.6)]]:
-        wire=Part.makePolygon([V(x,y,-.2) for x,y in pts+[pts[0]]])
+        wire=Part.makePolygon([V(x+5,y+37.5,-.2) for x,y in pts+[pts[0]]])
         o=Part.Face(wire).extrude(V(0,0,.8))
         if len(pts)==3:tri=o
         else:tools.append(tri.cut(o))
@@ -106,6 +118,7 @@ if __name__=='__main__':
         obj.Shape=shape
         return obj
     a=item('Podstawa',base)
+    item('Shelly_PM_Mini_Gen3_obrys',Part.makeBox(29,34,16,V(121,156,9))).Visibility=False
     b=item('Pokrywa',lid)
     c=item('Grawer',cutters)
     d=doc.addObject('Part::Cut','Pokrywa_z_opisami')
