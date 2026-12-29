@@ -3,14 +3,15 @@
   <img src=".github/images/openreku-logo-color.svg" alt="OpenReku" width="480">
 </picture>
 
-Otwarty projekt sterownika rekuperatora opartego na ESP32 i ESPHome, współpracującego z Home Assistant. Obejmuje elektronikę sterownika oraz konfigurację obsługującą wentylatory, zawory i czujniki.
+OpenReku to sterownik rekuperatora oparty na ESP32 i ESPHome. Możesz nim sterować bezpośrednio z przeglądarki w sieci lokalnej lub przez Home Assistant.
 
 ![OpenReku — sterowanie rekuperatorem w Home Assistant](HomeAssistant/karta-rekuperatora.png)
 
 ## Funkcje sterownika
 
-OpenReku steruje wentylacją nawiewno-wywiewną i udostępnia nastawy oraz pomiary w Home Assistant. Regulacja wentylatorów, automatyka bypassu i procedura testowa działają lokalnie w ESPHome. Urządzenie ma też własny panel WWW i obsługuje aktualizacje przez Wi-Fi.
+OpenReku steruje wentylacją nawiewno-wywiewną i udostępnia nastawy oraz pomiary w Home Assistant. Regulacja wentylatorów, automatyka bypassu i procedura testowa działają lokalnie w ESPHome. Oprogramowanie można aktualizować przez Wi-Fi.
 
+- **[Lokalny panel sterowania](ESPHome/README.md#lokalny-panel-sterowania)** — pod adresem `http://rekuperator.local/panel` możesz śledzić pomiary na schemacie rekuperatora, sterować wentylatorami i bypassem oraz korygować bilans powietrza bez Home Assistant.
 - **Regulacja dwóch wentylatorów** — niezależne ustawianie wydajności nawiewu i wywiewu albo praca zsynchronizowana. Tryb „Moc PWM” ustawia obu wentylatorom jednakowy procent wysterowania. Tryb „Przepływ powietrza” dostosowuje wywiew do zmierzonego przepływu nawiewu, dzięki czemu uwzględnia różnice oporów obu torów powietrza.
 - **Korekta bilansu nawiew–wywiew** — w trybie synchronizacji przepływu można ustawić żądaną różnicę w m³/h. Dodatnia korekta oznacza przewagę nawiewu; regulator uzyskuje ją przez zmniejszenie wywiewu rekuperatora. Dołączona automatyzacja Home Assistant zmienia korektę podczas pracy wyciągu kuchennego.
 - **Ręczny lub automatyczny bypass** — tryby „Automatyczne grzanie” i „Automatyczne chłodzenie” porównują temperaturę powietrza z czerpni z temperaturą wywiewaną z domu. Bypass otwiera się, gdy powietrze zewnętrzne sprzyja wybranemu celowi, a zamyka, gdy korzystniejszy jest odzysk ciepła lub chłodu. Histereza i czas potwierdzenia warunku ograniczają częste przełączanie.
@@ -42,7 +43,7 @@ Zamieszczony YAML odpowiada pełnemu zestawowi w instalacji autora. Warianty upr
 | --- | --- |
 | [PCB/](PCB/) | Projekt płytki w wersji 1.3: schematy i PCB KiCad, lokalne biblioteki, lista elementów BOM, Gerbery do produkcji. |
 | [Obudowa/](Obudowa/) | Obudowa do PCB v1.3 z miejscem na Shelly PM Mini Gen3. Projekt SolidCraft z dwoma wariantami podstawy i trzema wariantami pokrywy oraz pliki do druku. |
-| [ESPHome/](ESPHome/) | Konfiguracja `rekuperator.yaml` z obsługą urządzenia i integracją z Home Assistant oraz wzór `secrets.yaml.example` do uzupełnienia własnymi danymi dostępowymi. |
+| [ESPHome/](ESPHome/) | Konfiguracja sterownika, lokalny panel WWW i wzór pliku z danymi dostępowymi. |
 | [HomeAssistant/](HomeAssistant/) | Karta sterowania i wykresy Home Assistant, sensory sprawności, automatyzacje testu filtrów i korekty bilansu oraz podkład graficzny karty. |
 | [Venturi/](Venturi/) | Model zwężki Venturiego do pomiaru przepływu powietrza: projekt FreeCAD i eksporty STEP obu części. |
 

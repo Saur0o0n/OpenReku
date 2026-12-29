@@ -7,12 +7,13 @@ Konfiguracja ESPHome sterownika rekuperatora: ESP32 z frameworkiem ESP-IDF, inte
 | Plik | Przeznaczenie |
 | --- | --- |
 | [rekuperator.yaml](rekuperator.yaml) | Kod konfiguracji ESPHome, obejmujący komponenty urządzenia, automatyzacje i fragmenty C++ w lambdach. |
+| [rekuperator-web.js](rekuperator-web.js) | Lokalny panel sterowania z grafiką rekuperatora. |
 | [secrets.yaml.example](secrets.yaml.example) | Wzór wymaganych danych dostępowych. Zawiera wyłącznie pola do uzupełnienia. |
 | `secrets.yaml` | Lokalny plik z własnymi danymi, tworzony na podstawie wzoru. |
 
 ## Przygotowanie
 
-1. Umieść `rekuperator.yaml` w katalogu konfiguracji ESPHome.
+1. Umieść `rekuperator.yaml` i `rekuperator-web.js` w tym samym katalogu konfiguracji ESPHome. Podczas kompilacji ESPHome dołącza panel i grafikę do oprogramowania sterownika.
 2. Skopiuj `secrets.yaml.example` jako `secrets.yaml` do tego samego katalogu. Jeśli masz już plik sekretów, dodaj do niego wymagane wpisy zamiast go nadpisywać.
 3. Uzupełnij nazwę i hasło sieci Wi-Fi, klucz szyfrowania API oraz hasło awaryjnego punktu dostępowego. Wszystkie cztery odwołania `!secret` muszą mieć odpowiadający wpis w lokalnym pliku sekretów.
 4. Klucz API musi zawierać 32 losowe bajty zakodowane w Base64. Można wygenerować go lokalnie poleceniem `openssl rand -base64 32`. Hasło awaryjnego AP ustaw na 8–63 znaki. Wartości `UZUPELNIJ_...` z pliku wzorcowego trzeba zastąpić własnymi danymi.
@@ -26,6 +27,16 @@ Nazwy wpisów w `secrets.yaml`:
 - `rekuperator_fallback_ap_password` — hasło awaryjnego punktu dostępowego urządzenia.
 
 Kanały I²C są przypisane zgodnie z oznaczeniami złączy J4–J9 na [PCB v1.3](../PCB/README.md#czujniki-i2c).
+
+## Lokalny panel sterowania
+
+W sieci lokalnej otwórz `http://rekuperator.local/panel` lub `http://<adres-IP-sterownika>/panel`. Panel działa bez Home Assistant. Pod adresem `/` pozostaje standardowy interfejs ESPHome.
+
+![Lokalny panel sterowania OpenReku](panel.png)
+
+Na schemacie widać temperaturę i wilgotność w czterech punktach, obroty wentylatorów, przepływy i położenie bypassu. Kliknij pole **Wlot** lub **Wylot**, żeby zmienić wysterowanie wentylatora. Przy aktywnej synchronizacji sterownik sam dobiera nastawę wylotu.
+
+Panel pozwala też włączać i wyłączać rekuperator, zmieniać korektę bilansu, synchronizację wentylatorów i tryb pracy bypassu. Przycisk **Diagnostyka** rozwija szczegółowe odczyty.
 
 ## Punkty pomiarowe
 

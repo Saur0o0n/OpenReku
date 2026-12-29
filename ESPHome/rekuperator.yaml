@@ -24,6 +24,28 @@ esphome:
   on_boot:
     priority: -100
     then:
+      # ESPHome v3 obsługuje /, /0.js i /events. Panel korzysta z tego samego serwera.
+      - lambda: |-
+          class OpenRekuPanel final : public AsyncWebHandler {
+           public:
+            bool canHandle(AsyncWebServerRequest *request) const override {
+              if (request->method() != HTTP_GET) return false;
+              char buffer[AsyncWebServerRequest::URL_BUF_SIZE];
+              const auto path = request->url_to(buffer);
+              return path == "/panel" || path == "/panel/";
+            }
+
+            void handleRequest(AsyncWebServerRequest *request) override {
+              request->send(200, "text/html; charset=utf-8",
+                  "<!doctype html><html lang='pl'><head><meta charset='utf-8'>"
+                  "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+                  "<title>OpenReku</title><script type='module' src='/0.js'></script>"
+                  "</head><body><a href='/'>ESPHome</a></body></html>");
+            }
+          };
+          static OpenRekuPanel panel;
+          esphome::web_server_base::global_web_server_base->add_handler(&panel);
+
       # Restore the last completed test before accepting HA connections.
       - lambda: |-
           id(filter_test_wlot_flow_per_pwm).publish_state(id(filter_test_saved_results)[0]);
@@ -71,6 +93,9 @@ web_server:
   port: 80
   version: 3
   local: true
+  js_include: rekuperator-web.js
+  include_internal: false
+  log: true
   ota: false
 
 i2c:
